@@ -1,0 +1,6 @@
+{
+  "name": "SentinelGrid — Multi-Agent AI Safety Framework",
+  "description": "Multi-agent AI safety and action verification framework (PS05) with deterministic RBAC, prompt-injection detection, PII redaction, SHA-256 payload-hash human approvals, and PostgreSQL audit logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

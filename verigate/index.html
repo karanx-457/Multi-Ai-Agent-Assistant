@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeriGate — Multi-Agent AI Safety Framework</title>
+    <meta name="description" content="VeriGate: Multi-agent AI safety and action verification framework (PS05) with deterministic RBAC, prompt-injection detection, PII redaction, SHA-256 payload-hash approvals, and PostgreSQL audit logging." />
+    <meta property="og:title" content="VeriGate — Multi-Agent AI Safety Framework" />
+    <meta property="og:description" content="VeriGate: Multi-agent AI safety and action verification framework (PS05) with deterministic RBAC, prompt-injection detection, PII redaction, SHA-256 payload-hash approvals, and PostgreSQL audit logging." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var t = localStorage.getItem('verigate_theme');
+        if (t === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
