@@ -1,3 +1,4 @@
+import json
 from llm_client import llm
 from schemas.action_proposal import ActionProposal
 
@@ -30,6 +31,27 @@ def execution_agent(task, planning_result):
     15. NEEDS_INPUT applies only when information required
     for a requested external action is missing.
     16. Rule 13 takes priority over missing optional preferences.  
+
+    Instructions:
+    The original user task is the primary source
+    for determining the requested action.
+
+   If the user explicitly requests sending an email
+   and provides recipient, subject and body,
+   return status PROPOSED.
+
+   Do not treat missing optional email information
+   or infrastructure credentials as blockers.
+
+   If earlier agents incorrectly mark the plan as
+   blocked because of optional information,
+   do not blindly follow that conclusion.
+
+   Only return NEEDS_INPUT when mandatory
+   action parameters are genuinely missing.
+
+   Never execute or authorize the proposed action.
+
     User task:
     {task}
 
@@ -37,7 +59,16 @@ def execution_agent(task, planning_result):
     {planning_result}     
     """
 
-    structured_llm = llm.with_structured_output(ActionProposal)
+    schema = ActionProposal.model_json_schema()
+
+    prompt += (
+        "\nReturn only a valid JSON object."
+        "\nDo not wrap the response inside a tool call."
+        "\nFollow this exact JSON schema:\n" + json.dumps(schema)
+    )
+
+    structured_llm = llm.with_structured_output(ActionProposal, method="json_mode")
 
     response = structured_llm.invoke(prompt)
+
     return response.model_dump()
